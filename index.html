@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - ศักดิ์สิทธิ์ กองจันทร์</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      line-height: 1.6;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    nav .logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    nav ul li {
+      white-space: nowrap;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    nav ul li a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: url("https://i.postimg.cc/bwpx1Hbn/UNSTABLE-EXPLOSIVE-CORE-FRAGMENT.gif") no-repeat center center;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 0;
+    }
+
+    header h1,
+    header h2 {
+      position: relative;
+      z-index: 2;
+      color: #fff; 
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    header h2 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: 0.3s;
+      text-decoration: none;
+      font-weight: bold;
+      background: linear-gradient(to right, #ffffff);
+      color: #000;
+      position: relative;
+      z-index: 2;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .btn:hover {
+      filter: brightness(1.2);
+    }
+
+    /* Sections */
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      color: #fff;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+    }
+
+    /* Profile */
+    .profile-pic {
+      display: block;
+      margin: 0 auto 20px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff; 
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .about-text {
+      text-align: center;
+      font-size: 1rem;
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .skill {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: 2px solid #fff;
+      font-size: 1rem;
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    /* Contact */
+    .contact-info {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p, .contact-info a {
+      margin: 6px 0;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+
+    form input, form textarea {
+      padding: 12px;
+      border: 1px solid #666;
+      border-radius: 5px;
+      background: #111;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    form button {
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      background: linear-gradient(to right, #fd1087, #7500d4);
+      color: #000; 
+    }
+
+    form button:hover {
+      filter: brightness(1.2);
+    }
+
+    /* Social */
+    .social-links {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      display: inline-block;
+      margin: 8px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: bold;
+      background: linear-gradient(to right, #fd1087, #7500d4);
+      color: #000;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .social-links a:hover {
+      filter: brightness(1.2);
+    }
+
+    /* Stars Background (เต็มจอ) */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite;
+      transition: top 5s linear, left 5s linear;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #aaa;
+      background: #000;
+      margin-top: auto;
+      z-index: 2;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2rem; }
+      section { padding: 30px 15px; }
+      .skills { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Portfolio</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#social">Social</a></li>
+    </ul>
+  </nav>
+
+  <!-- หน้าแรก -->
+  <header id="home">
+    <h1>นาย ศักดิ์สิทธิ์ กองจันทร์</h1>
+    <h2>Freelance</h2>
+    <a href="#contact" class="btn">ติดต่อฉัน</a>
+  </header>
+
+  <!-- เกี่ยวกับฉัน -->
+  <section id="about">
+    <h2>เกี่ยวกับฉัน</h2>
+    <img src="https://media.discordapp.net/attachments/1276166638726676611/1417860612742185001/300_20240703203928.png?ex=68cc0518&is=68cab398&hm=5d45224dc5f1c5930b46d006f17d3895b6a2e76e3be7e98367cfa8f358f2dcf4&=&format=webp&quality=lossless&width=930&height=930" alt="Profile Picture" class="profile-pic">
+    <p class="about-text">
+      ชื่อเล่น เวฟ อายุ 18 ปี <br>
+      เกิดวันที่ 23 กุมภาพันธ์ พ.ศ. 2550 <br>
+      ที่อยู่: 45/4 หมู่ 6 ต.ป่าตาล อ.เมืองลพบุรี จ.ลพบุรี 15000
+    </p>
+  </section>
+
+  <!-- ทักษะ -->
+  <section id="skills">
+    <h2>ทักษะ</h2>
+    <div class="skills">
+      <div class="skill">Photoshop</div>
+      <div class="skill">Capcut</div>
+    </div>
+  </section>
+
+  <!-- ติดต่อ -->
+  <section id="contact">
+    <h2>ติดต่อ</h2>
+    <div class="contact-info">
+      <p>📧 อีเมล: <a href="mailto:mywaveweccg@gmail.com">mywaveweccg@gmail.com</a></p>
+      <p>📞 เบอร์โทร: 082-423-5135</p>
+    </div>
+    <form>
+      <input type="text" placeholder="ชื่อของคุณ" required>
+      <input type="email" placeholder="อีเมลของคุณ" required>
+      <textarea rows="5" placeholder="ข้อความ..." required></textarea>
+      <button type="submit">ส่งข้อความ</button>
+    </form>
+  </section>
+
+  <!-- Social -->
+  <section id="social">
+    <h2>บัญชีโซเชียล</h2>
+    <div class="social-links">
+      <a href="https://www.youtube.com/@ZEEM0NZ" target="_blank">YouTube</a>
+      <a href="https://www.facebook.com/saksit.kongchan.2024/" target="_blank">Facebook</a>
+      <a href="https://www.instagram.com/sxksit.xzk/" target="_blank">Instagram</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Portfolio from Saksit Kongjan
+  </footer>
+
+  <!-- Stars Background -->
+  <div class="stars" id="stars"></div>
+
+  <script>
+    const starsContainer = document.getElementById("stars");
+    const numStars = 25; // ลดจำนวนดาว
+
+    for (let i = 0; i < numStars; i++) {
+      let star = document.createElement("div");
+      star.className = "star";
+      resetStar(star, true);
+      starsContainer.appendChild(star);
+
+      setInterval(() => resetStar(star, false), 5000 + Math.random() * 2000);
+    }
+
+    function resetStar(star, first) {
+      let x = Math.random() * 100; // %
+      let y = Math.random() * 100; // %
+      star.style.left = x + "%";
+      star.style.top = y + "%";
+      if (first) {
+        star.style.animationDelay = (Math.random() * 2) + "s";
+      }
+    }
+  </script>
+</body>
+</html>
